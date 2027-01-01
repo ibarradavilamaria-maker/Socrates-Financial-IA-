@@ -1,0 +1,14 @@
+{
+  "modo": "DEMO_SINTETICO_ALERTA",
+  "nota": "Datos de prueba para provocar la alerta de 150%. NO son datos reales.",
+  "balance": 10000.0,
+  "equity": 9550.0,
+  "profit": -450.0,
+  "margin": 6300.0,
+  "margin_free": 3250.0,
+  "margin_level_pct": 151.59,
+  "positions": [
+    {"symbol": "ORCL.N", "type": "BUY", "volume": 0.40, "profit": -280.0},
+    {"symbol": "NVDA.O", "type": "BUY", "volume": 0.20, "profit": -170.0}
+  ]
+}

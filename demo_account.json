@@ -1,0 +1,14 @@
+{
+  "modo": "DEMO_SINTETICO",
+  "nota": "Datos de prueba inventados para validar la guarda. NO son datos reales de la cuenta.",
+  "balance": 10000.0,
+  "equity": 9850.0,
+  "profit": -150.0,
+  "margin": 2600.0,
+  "margin_free": 7250.0,
+  "margin_level_pct": 378.85,
+  "positions": [
+    {"symbol": "ORCL.N", "type": "BUY", "volume": 0.10, "profit": -90.0},
+    {"symbol": "NVDA.O", "type": "BUY", "volume": 0.05, "profit": -60.0}
+  ]
+}
