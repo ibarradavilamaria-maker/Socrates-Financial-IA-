@@ -1,0 +1,9 @@
+# Ya estan instaladas en el entorno Conda: Socrates_IA
+gradio
+PyYAML
+requests
+duckdb
+pandas
+numpy
+MetaTrader5
+deepagents
