@@ -1,24 +1,27 @@
-"""Registro de agentes activos, a partir de config/agents.yaml."""
+"""Registro de herramientas con permisos explicitos.
+
+Ninguna herramienta de ejecucion de ordenes esta registrada todavia (modo demo).
+"""
 from __future__ import annotations
 
-from agents.base import Agent
-from agents.principal import PrincipalAgent
-from agents.vigilante import VigilanteAgent
-from core.config import agents_config
+from tools import account
 
-_CLASES: dict[str, type[Agent]] = {
-    "principal": PrincipalAgent,
-    "vigilante": VigilanteAgent,
+TOOLS = {
+    "account_snapshot": {
+        "permisos": ["leer_cuenta"],
+        "descripcion": "Lee el estado de la cuenta (MT5 solo lectura o fixture DEMO).",
+        "func": account.get_snapshot,
+    },
+    "event_log": {
+        "permisos": ["leer_eventos"],
+        "descripcion": "Devuelve el registro unificado de eventos.",
+        "func": None,  # se resuelve en core.state para evitar import circular
+    },
 }
 
 
-def get_active_agents() -> dict[str, Agent]:
-    return {
-        a["id"]: _CLASES[a["id"]]()
-        for a in agents_config()
-        if a.get("estado") == "activo" and a["id"] in _CLASES
-    }
-
-
-def get_agent(agent_id: str) -> Agent | None:
-    return get_active_agents().get(agent_id)
+def list_tools() -> list[dict]:
+    return [
+        {"nombre": k, "permisos": v["permisos"], "descripcion": v["descripcion"]}
+        for k, v in TOOLS.items()
+    ]
