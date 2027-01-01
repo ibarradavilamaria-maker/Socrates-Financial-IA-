@@ -1,21 +1,23 @@
-"""Contrato minimo de agente."""
+"""Interfaz comun de proveedores de modelo."""
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 
 @dataclass
-class AgentSpec:
-    id: str
-    titulo: str
-    estado: str
-    rol: str
-    permisos: list[str] = field(default_factory=list)
-    descripcion: str = ""
+class LLMResponse:
+    ok: bool
+    text: str
+    provider: str
+    model: str
+    error: str | None = None
 
 
-class Agent:
-    spec: AgentSpec
+class Provider:
+    name = "base"
 
-    def respond(self, message: str) -> str:
+    def __init__(self, model: str):
+        self.model = model
+
+    def chat(self, system: str, user: str) -> LLMResponse:
         raise NotImplementedError
